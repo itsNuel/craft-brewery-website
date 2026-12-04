@@ -1,11 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Craft Brewery</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prairie Lantern Brewing Co.</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-    <h1>My brewery server works!</h1>
+  <header class="site-header">
+    <a class="logo" href="#home">Prairie Lantern</a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="#beers">Beers</a></li>
+        <li><a href="#flight">Tasting Flight</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <h1>Good beer. Warm light.</h1>
+      <p>Small-batch beer, brewed and poured in Calgary.</p>
+      <p id="open-status"></p>
+      <a class="button" href="#beers">Find your beer</a>
+    </section>
+
+    <section id="beers">
+      <h2>Our Beers</h2>
+      <div class="filters">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="light" aria-pressed="false">Light</button>
+        <button type="button" data-filter="hoppy" aria-pressed="false">Hoppy</button>
+        <button type="button" data-filter="dark" aria-pressed="false">Dark</button>
+      </div>
+
+      <div class="beer-grid">
+        <article class="beer-card" data-style="light">
+          <h3>First Light Lager</h3>
+          <p class="beer-info">Lager, 4.5% ABV</p>
+          <p>Crisp and clean. A great first craft beer.</p>
+          <button type="button" class="add-beer">Add to flight</button>
+        </article>
+        <article class="beer-card" data-style="light">
+          <h3>Wheatfield Wit</h3>
+          <p class="beer-info">Wheat beer, 4.8% ABV</p>
+          <p>Soft and hazy with orange peel and coriander.</p>
+          <button type="button" class="add-beer">Add to flight</button>
+        </article>
+        <article class="beer-card" data-style="hoppy">
+          <h3>Firefly Pale Ale</h3>
+          <p class="beer-info">Pale ale, 5.2% ABV</p>
+          <p>Bright citrus with a gentle bitter finish.</p>
+          <button type="button" class="add-beer">Add to flight</button>
+        </article>
+        <article class="beer-card" data-style="hoppy">
+          <h3>Big Sky IPA</h3>
+          <p class="beer-info">IPA, 6.5% ABV</p>
+          <p>Bold pine and grapefruit for hop lovers.</p>
+          <button type="button" class="add-beer">Add to flight</button>
+        </article>
+        <article class="beer-card" data-style="dark">
+          <h3>Campfire Porter</h3>
+          <p class="beer-info">Porter, 5.6% ABV</p>
+          <p>Smooth chocolate with a hint of smoke.</p>
+          <button type="button" class="add-beer">Add to flight</button>
+        </article>
+        <article class="beer-card" data-style="dark">
+          <h3>Midnight Oil Stout</h3>
+          <p class="beer-info">Stout, 6.2% ABV</p>
+          <p>Rich roasted coffee and dark caramel.</p>
+          <button type="button" class="add-beer">Add to flight</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="flight">
+      <h2>Build Your Tasting Flight</h2>
+      <p>Choose up to four beers, then show your list at the bar.</p>
+      <p id="flight-message" role="status">Your flight is empty.</p>
+      <ul id="flight-list"></ul>
+    </section>
+
+    <section id="about">
+      <h2>About Us</h2>
+      <p>We brew in small batches with prairie-grown barley. Our taproom is a relaxed place to try something new, and our staff love helping beginners find a favourite.</p>
+    </section>
+
+    <section id="visit">
+      <h2>Visit the Taproom</h2>
+      <address>
+        120 Lantern Lane, Calgary, Alberta<br>
+        <a href="tel:+14035550142">403-555-0142</a>
+      </address>
+      <h3>Hours</h3>
+      <ul class="hours">
+        <li>Monday and Tuesday: Closed</li>
+        <li>Wednesday and Thursday: 3 pm to 10 pm</li>
+        <li>Friday and Saturday: 12 pm to 11 pm</li>
+        <li>Sunday: 12 pm to 8 pm</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Prairie Lantern Brewing Co. Please drink responsibly.</p>
+  </footer>
 </body>
 </html>
