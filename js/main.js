@@ -142,3 +142,60 @@ addButtons.forEach((button) => {
     updateFlight();
   });
 });
+
+// Open now status: show whether the taproom is open, in Calgary time
+const openStatus = document.querySelector("#open-status");
+const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+// Hours for each day in 24-hour time, starting with Sunday (null means closed)
+const openingHours = [
+  { open: 12, close: 20 },
+  null,
+  null,
+  { open: 15, close: 22 },
+  { open: 15, close: 22 },
+  { open: 12, close: 23 },
+  { open: 12, close: 23 },
+];
+
+function formatHour(hour) {
+  if (hour === 12) {
+    return "12 pm";
+  }
+  return hour > 12 ? (hour - 12) + " pm" : hour + " am";
+}
+
+function updateOpenStatus() {
+  const now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Edmonton" }));
+  const today = now.getDay();
+  const hour = now.getHours();
+  const todayHours = openingHours[today];
+
+  // Open right now
+  if (todayHours && hour >= todayHours.open && hour < todayHours.close) {
+    openStatus.textContent = "Open now until " + formatHour(todayHours.close);
+    openStatus.classList.remove("closed");
+    return;
+  }
+
+  openStatus.classList.add("closed");
+
+  // Opens later today
+  if (todayHours && hour < todayHours.open) {
+    openStatus.textContent = "Closed now. Opens today at " + formatHour(todayHours.open);
+    return;
+  }
+
+  // Find the next day we're open
+  for (let i = 1; i <= 7; i++) {
+    const nextDay = (today + i) % 7;
+    if (openingHours[nextDay]) {
+      const dayName = i === 1 ? "tomorrow" : dayNames[nextDay];
+      openStatus.textContent = "Closed now. Opens " + dayName + " at " + formatHour(openingHours[nextDay].open);
+      return;
+    }
+  }
+}
+
+updateOpenStatus();
+setInterval(updateOpenStatus, 60000);

@@ -217,6 +217,14 @@ button:focus-visible {
   background-color: var(--accent);
 }
 
+.eyebrow.closed {
+  color: var(--muted);
+}
+
+.eyebrow.closed::before {
+  background-color: var(--muted);
+}
+
 .hero h1 {
   margin: 1rem 0;
   font-size: clamp(3rem, 7vw, 5.5rem);
