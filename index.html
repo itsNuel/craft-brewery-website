@@ -1,15 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prairie Lantern Brewing Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,600&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
+
 <body>
   <header class="site-header">
-    <a class="logo" href="#home">Prairie Lantern</a>
+    <a class="logo" href="#home">Prairie <span>Lantern</span></a>
     <nav aria-label="Main">
       <ul class="nav-list">
         <li><a href="#beers">Beers</a></li>
@@ -18,14 +24,31 @@
         <li><a href="#visit">Visit</a></li>
       </ul>
     </nav>
+    <a class="button header-button" href="#visit">Visit the taproom</a>
   </header>
 
   <main>
     <section id="home" class="hero">
-      <h1>Good beer. Warm light.</h1>
-      <p>Small-batch beer, brewed and poured in Calgary.</p>
-      <p id="open-status"></p>
-      <a class="button" href="#beers">Find your beer</a>
+      <div class="hero-text">
+        <p id="open-status" class="eyebrow">Taproom open Wednesday to Sunday</p>
+        <h1>Good beer by <em>lantern light</em>.</h1>
+        <p class="hero-intro">Small-batch beer, brewed and poured in Calgary. Six beers on tap, a relaxed taproom,
+          and staff who love helping beginners find a favourite.</p>
+
+        <div class="hero-buttons">
+          <a class="button" href="#beers">Explore our beers</a>
+          <a class="button button-outline" href="#flight">Build a tasting flight</a>
+        </div>
+        <ul class="quick-facts">
+          <li><strong>6 beers on tap</strong><span>Brewed in small batches</span></li>
+          <li><strong>Tasting flights</strong><span>Pick any four</span></li>
+          <li><strong>Beginners welcome</strong><span>Ask us anything</span></li>
+        </ul>
+      </div>
+      <div class="hero-image">
+        <img src="images/hero.jpg" alt="A bartender pouring beer from a tap">
+        <p class="new-badge"><strong>New this week</strong>Campfire Porter is back.</p>
+      </div>
     </section>
 
     <section id="beers">
@@ -82,11 +105,14 @@
       <p>Choose up to four beers, then show your list at the bar.</p>
       <p id="flight-message" role="status">Your flight is empty.</p>
       <ul id="flight-list"></ul>
+      <img class="photo" src="images/flight.jpg" alt="Small glasses of different beers">
     </section>
 
     <section id="about">
       <h2>About Us</h2>
-      <p>We brew in small batches with prairie-grown barley. Our taproom is a relaxed place to try something new, and our staff love helping beginners find a favourite.</p>
+      <p>We brew in small batches with prairie-grown barley. Our taproom is a relaxed place to try something new, and
+        our staff love helping beginners find a favourite.</p>
+      <img class="photo" src="images/taproom.jpg" alt="Inside a cozy taproom">
     </section>
 
     <section id="visit">
@@ -109,4 +135,5 @@
     <p>&copy; 2026 Prairie Lantern Brewing Co. Please drink responsibly.</p>
   </footer>
 </body>
+
 </html>
