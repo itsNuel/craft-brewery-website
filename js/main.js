@@ -55,3 +55,33 @@ ageGate.addEventListener("close", () => {
     ageGate.showModal();
   }
 });
+
+// Beer filter: show only the chosen style
+const filterButtons = document.querySelectorAll(".filters button");
+const beerCards = document.querySelectorAll(".beer-card");
+const beerCount = document.querySelector("#beer-count");
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+    let shown = 0;
+
+    // Mark the clicked button as selected
+    filterButtons.forEach((otherButton) => {
+      otherButton.setAttribute("aria-pressed", otherButton === button ? "true" : "false");
+    });
+
+    // Hide the beers that don't match
+    beerCards.forEach((card) => {
+      const matches = filter === "all" || card.dataset.style === filter;
+      card.hidden = !matches;
+      if (matches) {
+        shown++;
+      }
+    });
+
+    beerCount.textContent = filter === "all"
+      ? "Showing all " + shown + " beers"
+      : "Showing " + shown + " " + filter + " beers";
+  });
+});
