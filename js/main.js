@@ -85,3 +85,60 @@ filterButtons.forEach((button) => {
       : "Showing " + shown + " " + filter + " beers";
   });
 });
+
+// Tasting flight: pick up to four beers to try
+const addButtons = document.querySelectorAll(".add-beer");
+const flightList = document.querySelector("#flight-list");
+const flightMessage = document.querySelector("#flight-message");
+const maxBeers = 4;
+let flight = [];
+
+function getBeerName(button) {
+  return button.closest(".beer-card").querySelector("h3").textContent;
+}
+
+function updateFlight() {
+  // Rebuild the list from the flight array
+  flightList.replaceChildren();
+
+  flight.forEach((beerName) => {
+    const item = document.createElement("li");
+    item.textContent = beerName;
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "remove-beer";
+    removeButton.textContent = "Remove";
+    removeButton.setAttribute("aria-label", "Remove " + beerName);
+    removeButton.addEventListener("click", () => {
+      flight = flight.filter((name) => name !== beerName);
+      updateFlight();
+    });
+
+    item.append(removeButton);
+    flightList.append(item);
+  });
+
+  // Tell the visitor where they're at
+  if (flight.length === 0) {
+    flightMessage.textContent = "Your flight is empty.";
+  } else if (flight.length === maxBeers) {
+    flightMessage.textContent = "Your flight is full! Show this list at the bar.";
+  } else {
+    flightMessage.textContent = flight.length + " of " + maxBeers + " beers chosen.";
+  }
+
+  // Update the buttons on the beer cards
+  addButtons.forEach((button) => {
+    const added = flight.includes(getBeerName(button));
+    button.textContent = added ? "Added" : "Add to flight";
+    button.disabled = added || flight.length === maxBeers;
+  });
+}
+
+addButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    flight.push(getBeerName(button));
+    updateFlight();
+  });
+});
