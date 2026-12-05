@@ -94,6 +94,37 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+/* Age check */
+.age-gate {
+  max-width: 28rem;
+  padding: 2.5rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background-color: var(--surface);
+  color: var(--text);
+  text-align: center;
+}
+
+.age-gate::backdrop {
+  background-color: rgba(10, 9, 8, 0.95);
+}
+
+.age-gate h2 {
+  margin: 1rem 0 0.5rem;
+}
+
+.age-text {
+  color: var(--muted);
+}
+
+.age-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
 /* Header */
 .site-header {
   position: sticky;

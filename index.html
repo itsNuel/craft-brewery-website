@@ -14,6 +14,16 @@
 </head>
 
 <body>
+    <dialog id="age-gate" class="age-gate" aria-labelledby="age-title">
+    <p class="logo">Prairie <span>Lantern</span></p>
+    <h2 id="age-title">Are you 18 or older?</h2>
+    <p class="age-text">You must be of legal drinking age in Alberta to visit this site.</p>
+    <div class="age-buttons">
+      <button type="button" id="age-yes">Yes, I'm 18+</button>
+      <button type="button" id="age-no" class="button-outline">No</button>
+    </div>
+  </dialog>
+
   <header class="site-header">
     <a class="logo" href="#home">Prairie <span>Lantern</span></a>
     <nav aria-label="Main">
@@ -39,12 +49,14 @@
           <a class="button" href="#beers">Explore our beers</a>
           <a class="button button-outline" href="#flight">Build a tasting flight</a>
         </div>
+
         <ul class="quick-facts">
           <li><strong>6 beers on tap</strong><span>Brewed in small batches</span></li>
           <li><strong>Tasting flights</strong><span>Pick any four</span></li>
           <li><strong>Beginners welcome</strong><span>Ask us anything</span></li>
         </ul>
       </div>
+
       <div class="hero-image">
         <img src="images/hero.jpg" alt="A bartender pouring beer from a tap">
         <p class="new-badge"><strong>New this week</strong>Campfire Porter is back.</p>
@@ -67,30 +79,35 @@
           <p>Crisp and clean. A great first craft beer.</p>
           <button type="button" class="add-beer">Add to flight</button>
         </article>
+
         <article class="beer-card" data-style="light">
           <h3>Wheatfield Wit</h3>
           <p class="beer-info">Wheat beer, 4.8% ABV</p>
           <p>Soft and hazy with orange peel and coriander.</p>
           <button type="button" class="add-beer">Add to flight</button>
         </article>
+
         <article class="beer-card" data-style="hoppy">
           <h3>Firefly Pale Ale</h3>
           <p class="beer-info">Pale ale, 5.2% ABV</p>
           <p>Bright citrus with a gentle bitter finish.</p>
           <button type="button" class="add-beer">Add to flight</button>
         </article>
+
         <article class="beer-card" data-style="hoppy">
           <h3>Big Sky IPA</h3>
           <p class="beer-info">IPA, 6.5% ABV</p>
           <p>Bold pine and grapefruit for hop lovers.</p>
           <button type="button" class="add-beer">Add to flight</button>
         </article>
+
         <article class="beer-card" data-style="dark">
           <h3>Campfire Porter</h3>
           <p class="beer-info">Porter, 5.6% ABV</p>
           <p>Smooth chocolate with a hint of smoke.</p>
           <button type="button" class="add-beer">Add to flight</button>
         </article>
+
         <article class="beer-card" data-style="dark">
           <h3>Midnight Oil Stout</h3>
           <p class="beer-info">Stout, 6.2% ABV</p>
@@ -121,6 +138,7 @@
         120 Lantern Lane, Calgary, Alberta<br>
         <a href="tel:+14035550142">403-555-0142</a>
       </address>
+      
       <h3>Hours</h3>
       <ul class="hours">
         <li>Monday and Tuesday: Closed</li>

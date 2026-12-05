@@ -30,3 +30,28 @@ window.addEventListener("scroll", () => {
     setActiveLink(sections[sections.length - 1].id);
   }
 });
+
+// Age check: ask once per visit before showing the site
+const ageGate = document.querySelector("#age-gate");
+
+if (sessionStorage.getItem("ageVerified") !== "yes") {
+  ageGate.showModal();
+}
+
+document.querySelector("#age-yes").addEventListener("click", () => {
+  sessionStorage.setItem("ageVerified", "yes");
+  ageGate.close();
+});
+
+document.querySelector("#age-no").addEventListener("click", () => {
+  document.querySelector("#age-title").textContent = "Sorry, you can't enter yet.";
+  document.querySelector(".age-text").textContent = "This site is only for visitors aged 18 or older. Come back when you're of age!";
+  document.querySelector(".age-buttons").hidden = true;
+});
+
+// Don't let visitors skip the check with the Escape key
+ageGate.addEventListener("close", () => {
+  if (sessionStorage.getItem("ageVerified") !== "yes") {
+    ageGate.showModal();
+  }
+});
